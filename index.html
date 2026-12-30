@@ -80,7 +80,13 @@ html[lang=en] .admit-degree{white-space:normal}html[lang=en] .admit-slots{flex-d
 .join .admit-list{margin:8px 0}
 .join .admit-foot{margin:6px 0}
 .join .why{align-self:stretch}
-.join .why div{justify-content:center}
+.join .why div{justify-content:flex-start}
+@supports(grid-template-rows:subgrid){
+ .join .why>div{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:3px}
+ .join .why>div>b{align-self:end;margin:0}
+ .join .why>div>span{align-self:start;text-wrap:pretty}
+ @media(max-width:480px){.join .why>div>b{align-self:start}}
+}
 .join .why span{line-height:1.65}
 .join .admit-contact{font-size:14px}
 .join #zgca{margin-top:9px}
